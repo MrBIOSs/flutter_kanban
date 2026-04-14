@@ -9,7 +9,7 @@ import 'package:web_kanban/app.dart';
 
 void main() {
   final apiClient = ApiClient();
-  final apiService = ApiService(apiClient);
+  final apiService = ApiService(apiClient.dio);
   final repository = TaskRepository(apiService);
   final notifier = KanbanNotifier(repository);
 

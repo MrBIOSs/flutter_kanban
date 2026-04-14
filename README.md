@@ -19,7 +19,7 @@
 
 ## ✨ Реализованный функционал
 - [ ] Drag & Drop карточек между колонками с плавными анимациями
-- [ ] CRUD-операции для колонок и карточек
+- [x] CRUD-операции для колонок и карточек
 - [ ] Персистентное хранение
 - [ ] Адаптивная вёрстка (desktop & tablet breakpoints)
 
@@ -31,6 +31,6 @@
 ### Запуск в режиме разработки
 ```bash
 flutter pub get
-dart run build_runner watch --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs
 flutter run -d chrome --web-renderer canvaskit
 ```
