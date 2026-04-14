@@ -12,7 +12,6 @@ dependencies:
 
   go_router: ^17.2.1
   drag_and_drop_lists: ^0.4.2
-  shared_preferences_web: ^2.4.3
   provider: ^6.1.5+1
   dio: ^5.9.2
   retrofit: ^4.9.2
