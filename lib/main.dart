@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'package:web_kanban/core/network/api_client.dart';
+import 'package:web_kanban/features/kanban/data/datasources/api_service.dart';
+import 'package:web_kanban/features/kanban/data/repositories/task_repository.dart';
+import 'package:web_kanban/features/kanban/view/notifier/kanban_notifier.dart';
+import 'package:web_kanban/app.dart';
 
 void main() {
-  runApp(const MainApp());
-}
+  final apiClient = ApiClient();
+  final apiService = ApiService(apiClient);
+  final repository = TaskRepository(apiService);
+  final notifier = KanbanNotifier(repository);
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
-    );
-  }
+  runApp(
+    // ChangeNotifierProvider<KanbanNotifier>.value(
+    //   value: notifier,
+    //   child: const KanbanApp(),
+    // ),
+      KanbanApp()
+  );
 }
