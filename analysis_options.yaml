@@ -40,7 +40,6 @@ linter:
     avoid_function_literals_in_foreach_calls: true
     unnecessary_null_checks: true
 
-    sort_pub_dependencies: true
     sort_constructors_first: true
     require_trailing_commas: true
     prefer_single_quotes: true
