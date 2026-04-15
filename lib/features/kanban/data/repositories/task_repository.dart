@@ -1,3 +1,4 @@
+import 'package:web_kanban/core/utils/app_logger.dart';
 import 'package:web_kanban/features/kanban/logic/entities/task.dart';
 import 'package:web_kanban/features/kanban/logic/repositories/task_repository_interface.dart';
 import 'package:web_kanban/features/kanban/data/datasources/api_service.dart';
@@ -19,7 +20,7 @@ class TaskRepository implements ITaskRepository {
       throw ArgumentError(periodError);
     }
 
-    final dto = await _api.getMoIndicators(
+    final response = await _api.getMoIndicators(
       periodStart: _formatDate(periodStart),
       periodEnd: _formatDate(periodEnd),
       periodKey: 'month',
@@ -30,15 +31,21 @@ class TaskRepository implements ITaskRepository {
       authUserId: 40,
     );
 
-    return dto.toEntities();
+    if (response.status != 'OK') {
+      final errorMsg = response.messages.error ?? response.messages.warning ?? 'Неизвестная ошибка';
+      AppLogger.instance.warning('API вернул статус "${response.status}": $errorMsg');
+      throw Exception(errorMsg);
+    }
+
+    return response.data.rows.toEntities();
   }
 
   @override
   Future<void> updateTaskPosition({
     required DateTime periodStart,
     required DateTime periodEnd,
-    required String taskId,
-    required String newParentId,
+    required int taskId,
+    required int newParentId,
     required int newOrder,
   }) async {
     final periodError = Validators.validatePeriod(start: periodStart, end: periodEnd);
@@ -55,7 +62,7 @@ class TaskRepository implements ITaskRepository {
       periodEnd: _formatDate(periodEnd),
       taskId: taskId,
       fieldName: 'parent_id',
-      fieldValue: newParentId,
+      fieldValue: '$newParentId',
     );
 
     await _saveField(
@@ -70,7 +77,7 @@ class TaskRepository implements ITaskRepository {
   Future<void> _saveField({
     required String periodStart,
     required String periodEnd,
-    required String taskId,
+    required int taskId,
     required String fieldName,
     required String fieldValue,
   }) {

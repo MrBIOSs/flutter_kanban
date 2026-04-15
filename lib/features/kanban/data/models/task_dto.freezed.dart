@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TaskDto {
 
-@JsonKey(name: 'indicator_to_mo_id') String get indicatorToMoId;@JsonKey(name: 'parent_id') String get parentId; String get name; int get order;
+@JsonKey(name: 'name') String get name;@JsonKey(name: 'indicator_to_mo_id') int get indicatorToMoId;@JsonKey(name: 'parent_id') int get parentId;@JsonKey(name: 'order') int get order;
 /// Create a copy of TaskDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $TaskDtoCopyWith<TaskDto> get copyWith => _$TaskDtoCopyWithImpl<TaskDto>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskDto&&(identical(other.indicatorToMoId, indicatorToMoId) || other.indicatorToMoId == indicatorToMoId)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.name, name) || other.name == name)&&(identical(other.order, order) || other.order == order));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskDto&&(identical(other.name, name) || other.name == name)&&(identical(other.indicatorToMoId, indicatorToMoId) || other.indicatorToMoId == indicatorToMoId)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.order, order) || other.order == order));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,indicatorToMoId,parentId,name,order);
+int get hashCode => Object.hash(runtimeType,name,indicatorToMoId,parentId,order);
 
 @override
 String toString() {
-  return 'TaskDto(indicatorToMoId: $indicatorToMoId, parentId: $parentId, name: $name, order: $order)';
+  return 'TaskDto(name: $name, indicatorToMoId: $indicatorToMoId, parentId: $parentId, order: $order)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $TaskDtoCopyWith<$Res>  {
   factory $TaskDtoCopyWith(TaskDto value, $Res Function(TaskDto) _then) = _$TaskDtoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'indicator_to_mo_id') String indicatorToMoId,@JsonKey(name: 'parent_id') String parentId, String name, int order
+@JsonKey(name: 'name') String name,@JsonKey(name: 'indicator_to_mo_id') int indicatorToMoId,@JsonKey(name: 'parent_id') int parentId,@JsonKey(name: 'order') int order
 });
 
 
@@ -65,12 +65,12 @@ class _$TaskDtoCopyWithImpl<$Res>
 
 /// Create a copy of TaskDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? indicatorToMoId = null,Object? parentId = null,Object? name = null,Object? order = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? indicatorToMoId = null,Object? parentId = null,Object? order = null,}) {
   return _then(_self.copyWith(
-indicatorToMoId: null == indicatorToMoId ? _self.indicatorToMoId : indicatorToMoId // ignore: cast_nullable_to_non_nullable
-as String,parentId: null == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
+name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,indicatorToMoId: null == indicatorToMoId ? _self.indicatorToMoId : indicatorToMoId // ignore: cast_nullable_to_non_nullable
+as int,parentId: null == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -156,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'indicator_to_mo_id')  String indicatorToMoId, @JsonKey(name: 'parent_id')  String parentId,  String name,  int order)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String name, @JsonKey(name: 'indicator_to_mo_id')  int indicatorToMoId, @JsonKey(name: 'parent_id')  int parentId, @JsonKey(name: 'order')  int order)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TaskDto() when $default != null:
-return $default(_that.indicatorToMoId,_that.parentId,_that.name,_that.order);case _:
+return $default(_that.name,_that.indicatorToMoId,_that.parentId,_that.order);case _:
   return orElse();
 
 }
@@ -177,10 +177,10 @@ return $default(_that.indicatorToMoId,_that.parentId,_that.name,_that.order);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'indicator_to_mo_id')  String indicatorToMoId, @JsonKey(name: 'parent_id')  String parentId,  String name,  int order)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String name, @JsonKey(name: 'indicator_to_mo_id')  int indicatorToMoId, @JsonKey(name: 'parent_id')  int parentId, @JsonKey(name: 'order')  int order)  $default,) {final _that = this;
 switch (_that) {
 case _TaskDto():
-return $default(_that.indicatorToMoId,_that.parentId,_that.name,_that.order);case _:
+return $default(_that.name,_that.indicatorToMoId,_that.parentId,_that.order);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +197,10 @@ return $default(_that.indicatorToMoId,_that.parentId,_that.name,_that.order);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'indicator_to_mo_id')  String indicatorToMoId, @JsonKey(name: 'parent_id')  String parentId,  String name,  int order)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'name')  String name, @JsonKey(name: 'indicator_to_mo_id')  int indicatorToMoId, @JsonKey(name: 'parent_id')  int parentId, @JsonKey(name: 'order')  int order)?  $default,) {final _that = this;
 switch (_that) {
 case _TaskDto() when $default != null:
-return $default(_that.indicatorToMoId,_that.parentId,_that.name,_that.order);case _:
+return $default(_that.name,_that.indicatorToMoId,_that.parentId,_that.order);case _:
   return null;
 
 }
@@ -212,13 +212,13 @@ return $default(_that.indicatorToMoId,_that.parentId,_that.name,_that.order);cas
 @JsonSerializable()
 
 class _TaskDto implements TaskDto {
-  const _TaskDto({@JsonKey(name: 'indicator_to_mo_id') required this.indicatorToMoId, @JsonKey(name: 'parent_id') required this.parentId, required this.name, required this.order});
+  const _TaskDto({@JsonKey(name: 'name') required this.name, @JsonKey(name: 'indicator_to_mo_id') required this.indicatorToMoId, @JsonKey(name: 'parent_id') required this.parentId, @JsonKey(name: 'order') required this.order});
   factory _TaskDto.fromJson(Map<String, dynamic> json) => _$TaskDtoFromJson(json);
 
-@override@JsonKey(name: 'indicator_to_mo_id') final  String indicatorToMoId;
-@override@JsonKey(name: 'parent_id') final  String parentId;
-@override final  String name;
-@override final  int order;
+@override@JsonKey(name: 'name') final  String name;
+@override@JsonKey(name: 'indicator_to_mo_id') final  int indicatorToMoId;
+@override@JsonKey(name: 'parent_id') final  int parentId;
+@override@JsonKey(name: 'order') final  int order;
 
 /// Create a copy of TaskDto
 /// with the given fields replaced by the non-null parameter values.
@@ -233,16 +233,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskDto&&(identical(other.indicatorToMoId, indicatorToMoId) || other.indicatorToMoId == indicatorToMoId)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.name, name) || other.name == name)&&(identical(other.order, order) || other.order == order));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskDto&&(identical(other.name, name) || other.name == name)&&(identical(other.indicatorToMoId, indicatorToMoId) || other.indicatorToMoId == indicatorToMoId)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&(identical(other.order, order) || other.order == order));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,indicatorToMoId,parentId,name,order);
+int get hashCode => Object.hash(runtimeType,name,indicatorToMoId,parentId,order);
 
 @override
 String toString() {
-  return 'TaskDto(indicatorToMoId: $indicatorToMoId, parentId: $parentId, name: $name, order: $order)';
+  return 'TaskDto(name: $name, indicatorToMoId: $indicatorToMoId, parentId: $parentId, order: $order)';
 }
 
 
@@ -253,7 +253,7 @@ abstract mixin class _$TaskDtoCopyWith<$Res> implements $TaskDtoCopyWith<$Res> {
   factory _$TaskDtoCopyWith(_TaskDto value, $Res Function(_TaskDto) _then) = __$TaskDtoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'indicator_to_mo_id') String indicatorToMoId,@JsonKey(name: 'parent_id') String parentId, String name, int order
+@JsonKey(name: 'name') String name,@JsonKey(name: 'indicator_to_mo_id') int indicatorToMoId,@JsonKey(name: 'parent_id') int parentId,@JsonKey(name: 'order') int order
 });
 
 
@@ -270,12 +270,12 @@ class __$TaskDtoCopyWithImpl<$Res>
 
 /// Create a copy of TaskDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? indicatorToMoId = null,Object? parentId = null,Object? name = null,Object? order = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? indicatorToMoId = null,Object? parentId = null,Object? order = null,}) {
   return _then(_TaskDto(
-indicatorToMoId: null == indicatorToMoId ? _self.indicatorToMoId : indicatorToMoId // ignore: cast_nullable_to_non_nullable
-as String,parentId: null == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
+name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,indicatorToMoId: null == indicatorToMoId ? _self.indicatorToMoId : indicatorToMoId // ignore: cast_nullable_to_non_nullable
+as int,parentId: null == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
+as int,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

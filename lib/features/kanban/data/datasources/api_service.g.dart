@@ -20,7 +20,7 @@ class _ApiService implements ApiService {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<List<TaskDto>> getMoIndicators({
+  Future<ApiResponseDto> getMoIndicators({
     required String periodStart,
     required String periodEnd,
     required String periodKey,
@@ -44,7 +44,7 @@ class _ApiService implements ApiService {
       'response_fields': responseFields,
       'auth_user_id': authUserId,
     };
-    final _options = _setStreamType<List<TaskDto>>(
+    final _options = _setStreamType<ApiResponseDto>(
       Options(
             method: 'POST',
             headers: _headers,
@@ -59,12 +59,10 @@ class _ApiService implements ApiService {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<TaskDto> _value;
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponseDto _value;
     try {
-      _value = _result.data!
-          .map((dynamic i) => TaskDto.fromJson(i as Map<String, dynamic>))
-          .toList();
+      _value = ApiResponseDto.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
@@ -78,7 +76,7 @@ class _ApiService implements ApiService {
     required String periodEnd,
     required String periodKey,
     required int authUserId,
-    required String indicatorToMoId,
+    required int indicatorToMoId,
     required String fieldName,
     required String fieldValue,
   }) async {

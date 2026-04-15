@@ -1,5 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:talker_dio_logger/talker_dio_logger.dart';
+
 import 'package:web_kanban/core/network/api_interceptor.dart';
+import 'package:web_kanban/core/utils/app_logger.dart';
 
 class ApiClient {
   ApiClient() {
@@ -15,6 +18,7 @@ class ApiClient {
       validateStatus: (status) => status != null && status < 500,
     ));
 
+    _dio.interceptors.add(TalkerDioLogger(talker: AppLogger.instance));
     _dio.interceptors.add(ApiInterceptor(dio: _dio));
   }
 

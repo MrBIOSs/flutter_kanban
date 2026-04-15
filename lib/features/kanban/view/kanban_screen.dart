@@ -24,7 +24,7 @@ class KanbanScreen extends StatelessWidget {
         ],
       ),
       body: switch (notifier.state) {
-        Initial() || Loading() => LoadingShimmer.forGrid(count: 6),
+        Initial() || Loading() => const LoadingShimmer(),
         Error(:final message) => ErrorBanner(
           message: message,
           onRetry: () => context.read<KanbanNotifier>().loadTasks(),

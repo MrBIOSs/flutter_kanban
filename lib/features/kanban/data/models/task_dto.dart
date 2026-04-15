@@ -6,12 +6,16 @@ part 'task_dto.g.dart';
 @freezed
 abstract class TaskDto with _$TaskDto {
   const factory TaskDto({
+    @JsonKey(name: 'name')
+    required String name,
+
     @JsonKey(name: 'indicator_to_mo_id')
-    required String indicatorToMoId,
+    required int indicatorToMoId,
 
     @JsonKey(name: 'parent_id')
-    required String parentId,
-    required String name,
+    required int parentId,
+
+    @JsonKey(name: 'order')
     required int order,
   }) = _TaskDto;
 

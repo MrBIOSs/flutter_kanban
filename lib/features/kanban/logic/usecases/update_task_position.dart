@@ -7,8 +7,8 @@ class UpdateTaskPositionCase {
   Future<void> call({
     required DateTime periodStart,
     required DateTime periodEnd,
-    required String taskId,
-    required String newParentId,
+    required int taskId,
+    required int newParentId,
     required int newOrder,
   }) async {
     await _repository.updateTaskPosition(

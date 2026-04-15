@@ -19,7 +19,7 @@
 ## ✨ Реализованный функционал
 - [x] Drag & Drop карточек между колонками с плавными анимациями
 - [x] CRUD-операции для колонок и карточек
-- [ ] Адаптивная вёрстка (desktop & tablet breakpoints)
+- [x] Адаптивная вёрстка (desktop & tablet breakpoints)
 
 ## 🚀 Установка и запуск
 ### Требования
@@ -31,4 +31,9 @@
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
 flutter run -d chrome --web-renderer canvaskit
+```
+
+Чтобы браузер не блокировал запросы с localhost запускать надо через
+```bash
+flutter run -d chrome --web-browser-flag "--disable-web-security"
 ```

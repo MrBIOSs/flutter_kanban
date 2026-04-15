@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart' hide Headers;
 import 'package:retrofit/retrofit.dart';
-import 'package:web_kanban/features/kanban/data/models/task_dto.dart';
+import 'package:web_kanban/features/kanban/data/models/api_response_dto.dart';
 
 part 'api_service.g.dart';
 
@@ -11,7 +11,7 @@ abstract class ApiService {
   @POST('/_api/indicators/get_mo_indicators')
   @FormUrlEncoded()
   @Headers({'Accept': 'application/json'})
-  Future<List<TaskDto>> getMoIndicators({
+  Future<ApiResponseDto> getMoIndicators({
     @Field('period_start')
     required String periodStart,
 
@@ -54,7 +54,7 @@ abstract class ApiService {
     required int authUserId,
 
     @Field('indicator_to_mo_id')
-    required String indicatorToMoId,
+    required int indicatorToMoId,
 
     @Field('field_name')
     required String fieldName,

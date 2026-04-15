@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 
 sealed class ApiError implements Exception {
   const ApiError({
@@ -75,13 +74,6 @@ final class UnknownApiError extends ApiError {
 
 extension ApiErrorFactory on ApiError {
   static ApiError fromDioException(DioException e) {
-    if (kDebugMode) {
-      debugPrint('[DioException] Type: ${e.type}, Message: ${e.message}');
-      if (e.response != null) {
-        debugPrint('[DioException] Response: ${e.response?.data}');
-      }
-    }
-
     return switch (e.type) {
       DioExceptionType.connectionTimeout ||
       DioExceptionType.sendTimeout ||

@@ -32,21 +32,18 @@ class Validators {
     return null;
   }
 
-  static String? validateId(String? id, {String fieldName = 'ID'}) {
-    if (id == null || id.isEmpty) {
+  static String? validateId(int? id, {String fieldName = 'ID'}) {
+    if (id == null) {
       return '$fieldName не может быть пустым';
-    }
-    if (!RegExp(r'^[a-zA-Z0-9_-]{1,64}$').hasMatch(id)) {
-      return '$fieldName содержит недопустимые символы';
     }
     return null;
   }
 
   static String? validateTaskMove({
-    required String taskId,
-    required String newParentId,
+    required int taskId,
+    required int newParentId,
     required int newOrder,
-    String? oldParentId,
+    int? oldParentId,
     int? oldOrder,
   }) {
     if (oldParentId == newParentId && oldOrder == newOrder) {

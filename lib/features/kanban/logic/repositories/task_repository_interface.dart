@@ -9,8 +9,8 @@ abstract class ITaskRepository {
   Future<void> updateTaskPosition({
     required DateTime periodStart,
     required DateTime periodEnd,
-    required String taskId,
-    required String newParentId,
+    required int taskId,
+    required int newParentId,
     required int newOrder,
   });
 }

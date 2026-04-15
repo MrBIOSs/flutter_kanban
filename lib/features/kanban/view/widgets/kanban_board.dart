@@ -30,8 +30,10 @@ class KanbanBoard extends StatelessWidget {
     }
 
     return DragAndDropLists(
-      disableScrolling: true,
+      axis: Axis.horizontal,
+      itemDragOnLongPress: false,
       listDragOnLongPress: false,
+      listWidth: 300,
       itemDivider: const SizedBox(height: 8),
       listDivider: const SizedBox(width: 16),
       listPadding: const .symmetric(horizontal: 16, vertical: 24),
@@ -50,10 +52,14 @@ class KanbanBoard extends StatelessWidget {
       children: columns.map((col) {
         return DragAndDropList(
           key: ValueKey(col.id),
+          canDrag: false,
           header: KanbanColumnHeader(columnId: col.id, taskCount: col.tasks.length),
           children: col.tasks.map((task) => DragAndDropItem(
             key: ValueKey(task.id),
-            feedbackWidget: KanbanCard(task: task, isDraggable: true),
+            feedbackWidget: SizedBox(
+              width: 300,
+              child: KanbanCard(task: task, isDraggable: true),
+            ),
             child: KanbanCard(task: task),
           )).toList(growable: false),
         );
@@ -65,11 +71,11 @@ class KanbanBoard extends StatelessWidget {
         final sourceColumn = columns[oldListIndex];
         final targetColumn = columns[newListIndex];
         final task = sourceColumn.tasks[oldItemIndex];
-        final newOrder = newItemIndex >= 0 ? newItemIndex : targetColumn.tasks.length;
+        final newOrder = newItemIndex;
 
         context.read<KanbanNotifier>().moveTask(
           taskId: task.id,
-          newParentId: targetColumn.id,
+          newParentId: int.tryParse(targetColumn.id) ?? 0,
           newOrder: newOrder,
         );
       },
