@@ -65,6 +65,9 @@ class AppTheme {
         labelLarge: TextStyle(
           color: textPrimary, fontSize: 14, fontWeight: .w600, letterSpacing: 0.1,
         ),
+        labelMedium: TextStyle(
+          color: textDisabled, fontSize: 11, fontWeight: .w400, fontFamily: 'monospace',
+        ),
       ),
 
       cardTheme: CardThemeData(

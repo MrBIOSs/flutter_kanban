@@ -39,7 +39,7 @@ class KanbanNotifier extends ChangeNotifier {
   }
 
   Future<void> loadTasks() async {
-    if (_state is _Loading) return;
+    if (_state is Loading) return;
 
     _state = const KanbanState.loading();
     notifyListeners();
